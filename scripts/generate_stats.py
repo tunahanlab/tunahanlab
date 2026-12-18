@@ -443,7 +443,6 @@ def main():
     OUT.mkdir(exist_ok=True)
     (OUT / "stats.svg").write_text(stats_svg(days, project_count, today, times), encoding="utf-8")
     (OUT / "heatmap.svg").write_text(heatmap_svg(days, today), encoding="utf-8")
-    (OUT / "intro.svg").write_text(intro_svg(sum(days.values()), coding_hours(times)), encoding="utf-8")
     (OUT / "skills.svg").write_text(skills_svg(), encoding="utf-8")
     (OUT / "projects.svg").write_text(projects_svg(per_cat), encoding="utf-8")
     leak_check()
