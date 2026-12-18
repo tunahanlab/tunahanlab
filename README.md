@@ -1,8 +1,4 @@
 <p align="center">
-  <img width="100%" src="assets/intro.svg" alt="Adım Tuna. Kodum ilk seferde çalıştı — sonra uyandım." />
-</p>
-
-<p align="center">
   <img width="100%" src="assets/skills.svg" alt="Diller, framework'ler, araçlar ve mekatronik" />
 </p>
 
