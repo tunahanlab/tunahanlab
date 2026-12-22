@@ -7,7 +7,7 @@ depoya gitmesin diye):
   - Yerelde: ev klasöründeki ~/.profile-stats.json dosyasından (depo klasörünün DIŞINDA,
     yani yanlışlıkla bile depoya eklenemez).
 Biçim: {"user": "kullanici", "repos": {"sahip/depo": "Web", ...}}
-Kategoriler: Web, Backend, Frontend, Otomasyon, Oyun.
+Kategoriler: Web, Backend, Frontend, Otomasyon, Oyun, Uygulama.
 Kullanım:  python scripts/generate_stats.py
 """
 import os
@@ -261,16 +261,17 @@ ICONS = {
     "siemens": SI + "siemens", "hmi": mdi("monitor-dashboard", "009999"),
     "knobs": IC + "fluent-emoji-flat/control-knobs.svg", "arm": IC + "fluent-emoji-flat/mechanical-arm.svg",
     "solidworks": SI + "dassaultsystemes", "autocad": SI + "autocad",
-    "phone": mdi("cellphone", "8B949E"), "react-soon": mdi("react", "8B949E"),
+    "android": mdi("android", "3DDC84"), "apple": mdi("apple", L), "windows": mdi("microsoft-windows", "0EA5E9"),
 }
-CATS = [  # ad, mdi simgesi, renk, logolar (yalnızca kendi commit attığın projelerdeki teknolojiler)
+CATS = [  # ad, mdi simgesi, renk, logolar (ekip projelerindeki teknolojiler ve platformlar)
     ("Web", "web", "#0EA5E9", ["ts", "next", "react", "prisma", "html"]),
     ("Backend", "database", "#7B5CFA", ["node", "mongo", "docker"]),
     ("Frontend", "palette", "#22C55E", ["html", "css", "js"]),
     ("Otomasyon", "cog", "#F59E0B", ["node", "mongo", "docker"]),
     ("Oyun", "gamepad-variant", "#EB459E", ["java", "py", "js"]),
+    ("Uygulama", "cellphone-link", "#14B8A6", ["android", "apple", "windows"]),
 ]
-SOON = [("Mobil", "cellphone", ["phone", "react-soon"])]
+SOON = []  # yakında kartları: (ad, mdi simgesi, logolar)
 SKILLS = [  # başlık, mdi simgesi, maddeler (logo, ad, seviye 0-5 ya da None)
     ("Diller", "code-tags", [("js", "JavaScript", 5), ("ts", "TypeScript", 4), ("html", "HTML / CSS", 4),
                              ("java", "Java", 3), ("py", "Python", 3), ("cpp", "C++", 3)]),
