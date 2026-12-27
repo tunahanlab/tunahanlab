@@ -262,6 +262,8 @@ ICONS = {
     "knobs": IC + "fluent-emoji-flat/control-knobs.svg", "arm": IC + "fluent-emoji-flat/mechanical-arm.svg",
     "solidworks": SI + "dassaultsystemes", "autocad": SI + "autocad",
     "android": mdi("android", "3DDC84"), "apple": mdi("apple", L), "windows": mdi("microsoft-windows", "0EA5E9"),
+    "cs": mdi("language-csharp", "A179DC"), "dotnet": SI + "dotnet/A78BFA", "electron": SI + "electron/9FEAF9",
+    "webgl": SI + "webgl/E5484D", "onnx": SI + "onnx/" + L,
 }
 CATS = [  # ad, mdi simgesi, renk, logolar (ekip projelerindeki teknolojiler ve platformlar)
     ("Web", "web", "#0EA5E9", ["ts", "next", "react", "prisma", "html"]),
@@ -274,14 +276,24 @@ CATS = [  # ad, mdi simgesi, renk, logolar (ekip projelerindeki teknolojiler ve 
 SOON = []  # yakında kartları: (ad, mdi simgesi, logolar)
 SKILLS = [  # başlık, mdi simgesi, maddeler (logo, ad, seviye 0-5 ya da None)
     ("Diller", "code-tags", [("js", "JavaScript", 5), ("ts", "TypeScript", 4), ("html", "HTML / CSS", 4),
-                             ("java", "Java", 3), ("py", "Python", 3), ("cpp", "C++", 3)]),
+                             ("java", "Java", 3), ("py", "Python", 3), ("cpp", "C++", 3), ("cs", "C#", 3)]),
     ("Framework'ler", "puzzle", [("react", "React", None), ("next", "Next.js", None), ("prisma", "Prisma", None),
-                                 ("mongoose", "Mongoose", None), ("zod", "Zod", None)]),
+                                 ("mongoose", "Mongoose", None), ("zod", "Zod", None),
+                                 ("electron", "Electron", None), ("dotnet", ".NET / WPF", None)]),
     ("Araçlar", "tools", [("node", "Node.js", None), ("docker", "Docker", None), ("mongo", "MongoDB", None),
-                          ("git", "Git", None), ("eslint", "ESLint", None)]),
+                          ("git", "Git", None), ("eslint", "ESLint", None),
+                          ("webgl", "WebGL", None), ("onnx", "ONNX Runtime", None)]),
     ("Mekatronik", "cog", [("siemens", "Siemens TIA Portal (PLC)", None), ("hmi", "Siemens HMI", None),
                            ("knobs", "Kontrol Sistemleri", None), ("arm", "Robotik", None),
                            ("solidworks", "SolidWorks", None), ("autocad", "AutoCAD", None)]),
+]
+APPS = [  # herkese açık uygulamalar: dosya, ad, mdi simgesi, renk, açıklama satırları, logolar
+    ("app-baglanti-paneli", "Bağlantı Paneli", "speedometer", BLUE,
+     ["Discord, Roblox ve oyunlar için ping, WARP,", "ses ve yayın ayarları tek panelde."],
+     ["cs", "dotnet", "windows"]),
+    ("app-tasarim-panelim", "Tasarım Panelim", "palette", PINK,
+     ["Türkçe tasarım programı: hazır şablonlar,", "411 efekt, yazı stilleri ve animasyon."],
+     ["js", "electron", "webgl", "onnx", "windows"]),
 ]
 HEAD_COLORS = [PURPLE, "#22C55E", BLUE, PINK]
 
@@ -352,6 +364,23 @@ def projects_svg(per_cat):
         lw = len(logos) * 16 + (len(logos) - 1) * 6
         for k, key in enumerate(logos):
             p.append(icon(ICONS[key], cx - lw / 2 + k * 22, top + 146, 16))
+    p.append("</svg>")
+    return "\n".join(p)
+
+
+def app_svg(name, ic, color, lines, logos):
+    """Herkese açık bir uygulamanın tanıtım kartı; README'de iki kart yan yana durur."""
+    W, H = 412, 150
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', frame(W, H),
+         f'<rect x="20" y="20" width="44" height="44" rx="12" fill="{color}" fill-opacity="0.15"/>',
+         icon(mdi(ic, color), 29, 29, 26),
+         text(78, 39, name, 16, 700),
+         text(78, 58, "Ücretsiz Windows uygulaması", 11, 600, color)]
+    for i, line in enumerate(lines):
+        p.append(text(20, 87 + i * 18, line, 12.5, 400, MUTED))
+    for k, key in enumerate(logos):
+        p.append(icon(ICONS[key], 20 + k * 24, 118, 16))
+    p.append(text(W - 20, 131, "İncele ve indir →", 12, 600, color, "end"))
     p.append("</svg>")
     return "\n".join(p)
 
@@ -446,6 +475,8 @@ def main():
     (OUT / "heatmap.svg").write_text(heatmap_svg(days, today), encoding="utf-8")
     (OUT / "skills.svg").write_text(skills_svg(), encoding="utf-8")
     (OUT / "projects.svg").write_text(projects_svg(per_cat), encoding="utf-8")
+    for file, *card in APPS:
+        (OUT / f"{file}.svg").write_text(app_svg(*card), encoding="utf-8")
     leak_check()
     print(f"{sum(days.values())} commit, {len(days)} aktif gün, {project_count} proje, "
           f"~{coding_hours(times)} saat, en aktif gece saati {peak_hour(times, NIGHT):02d}:00")

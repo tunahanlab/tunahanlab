@@ -7,6 +7,11 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tunahanlab/baglanti-paneli"><img width="49%" src="assets/app-baglanti-paneli.svg" alt="Bağlantı Paneli: Discord, Roblox ve oyunlar için ücretsiz Windows paneli" /></a>
+  <a href="https://github.com/tunahanlab/tasarim-panelim"><img width="49%" src="assets/app-tasarim-panelim.svg" alt="Tasarım Panelim: Windows için Türkçe tasarım programı" /></a>
+</p>
+
+<p align="center">
   <img width="100%" src="assets/stats.svg" alt="GitHub istatistikleri" />
 </p>
 
