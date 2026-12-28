@@ -12,6 +12,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tunahanlab/aerokai"><img width="100%" src="assets/app-aerokai.svg" alt="Aerokai: sesli sohbet edecek arkadaşları ve toplulukları bul" /></a>
+</p>
+
+<p align="center">
   <img width="100%" src="assets/stats.svg" alt="GitHub istatistikleri" />
 </p>
 

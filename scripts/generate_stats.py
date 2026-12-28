@@ -263,6 +263,7 @@ ICONS = {
     "solidworks": SI + "dassaultsystemes", "autocad": SI + "autocad",
     "android": mdi("android", "3DDC84"), "apple": mdi("apple", L), "windows": mdi("microsoft-windows", "0EA5E9"),
     "cs": mdi("language-csharp", "A179DC"), "dotnet": SI + "dotnet/A78BFA", "electron": SI + "electron/9FEAF9",
+    "discord": SI + "discord/5865F2", "site": mdi("web", "00D1D1"),
     "webgl": SI + "webgl/E5484D", "onnx": SI + "onnx/" + L,
 }
 CATS = [  # ad, mdi simgesi, renk, logolar (ekip projelerindeki teknolojiler ve platformlar)
@@ -295,6 +296,7 @@ APPS = [  # herkese açık uygulamalar: dosya, ad, mdi simgesi, renk, açıklama
      ["Türkçe tasarım programı: hazır şablonlar,", "411 efekt, yazı stilleri ve animasyon."],
      ["js", "electron", "webgl", "onnx", "windows"]),
 ]
+AEROKAI_COLOR = "#00D1D1"
 HEAD_COLORS = [PURPLE, "#22C55E", BLUE, PINK]
 
 
@@ -381,6 +383,30 @@ def app_svg(name, ic, color, lines, logos):
     for k, key in enumerate(logos):
         p.append(icon(ICONS[key], 20 + k * 24, 118, 16))
     p.append(text(W - 20, 131, "İncele ve indir →", 12, 600, color, "end"))
+    p.append("</svg>")
+    return "\n".join(p)
+
+
+def aerokai_svg():
+    """Aerokai tanıtım kartı: tam genişlik, sağda markanın renklerinde ses çubukları."""
+    W, H, c = 840, 150, AEROKAI_COLOR
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', frame(W, H),
+         f'<rect x="20" y="20" width="44" height="44" rx="12" fill="{c}" fill-opacity="0.15"/>',
+         icon(IC + "fluent-emoji-flat/peacock.svg", 28, 28, 28),
+         text(78, 39, "Aerokai", 16, 700),
+         text(78, 58, "Ücretsiz web sitesi ve Discord botu", 11, 600, c),
+         text(20, 87, "Sesli sohbet edecek arkadaşları ve toplulukları bul: canlı ses sıralaması,", 12.5, 400, MUTED),
+         text(20, 105, "sunucu listesi, etkinlik takvimi ve sunucu sahipleri için yönetim paneli.", 12.5, 400, MUTED),
+         icon(ICONS["discord"], 20, 118, 16), icon(ICONS["site"], 44, 118, 16),
+         text(70, 131, "Türkçe  ·  English  ·  Deutsch", 11, 400, MUTED),
+         '<defs><linearGradient id="ses" gradientUnits="userSpaceOnUse" x1="580" y1="0" x2="820" y2="0">'
+         '<stop offset="0" stop-color="#00E075"/><stop offset="0.35" stop-color="#00CCF2"/>'
+         '<stop offset="0.7" stop-color="#5740FF"/><stop offset="1" stop-color="#FA1A8F"/></linearGradient></defs>']
+    bars = [14, 26, 40, 24, 52, 68, 44, 30, 58, 74, 50, 34, 62, 46, 28, 54, 38, 20, 32, 16]
+    for i, h in enumerate(bars):
+        p.append(f'<rect x="{582 + i * 12.2:.1f}" y="{60 - h / 2:.1f}" width="6" height="{h}" rx="3" fill="url(#ses)" '
+                 'fill-opacity="0.85"/>')
+    p.append(text(W - 20, 131, "İncele →", 12, 600, c, "end"))
     p.append("</svg>")
     return "\n".join(p)
 
@@ -477,6 +503,7 @@ def main():
     (OUT / "projects.svg").write_text(projects_svg(per_cat), encoding="utf-8")
     for file, *card in APPS:
         (OUT / f"{file}.svg").write_text(app_svg(*card), encoding="utf-8")
+    (OUT / "app-aerokai.svg").write_text(aerokai_svg(), encoding="utf-8")
     leak_check()
     print(f"{sum(days.values())} commit, {len(days)} aktif gün, {project_count} proje, "
           f"~{coding_hours(times)} saat, en aktif gece saati {peak_hour(times, NIGHT):02d}:00")
