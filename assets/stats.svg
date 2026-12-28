@@ -4,12 +4,12 @@
 <rect x="28" y="58" width="190" height="56" rx="8" fill="#161B22" stroke="#30363D"/>
 <rect x="40" y="70" width="32" height="32" rx="8" fill="#7B5CFA" fill-opacity="0.15"/>
 <line x1="48" y1="86" x2="64" y2="86" stroke="#7B5CFA" stroke-width="2" stroke-linecap="round"/><circle cx="56" cy="86" r="4" fill="#0D1117" stroke="#7B5CFA" stroke-width="2"/>
-<text x="84" y="85" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="18" font-weight="700" fill="#C9D1D9">2.487</text>
+<text x="84" y="85" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="18" font-weight="700" fill="#C9D1D9">2.494</text>
 <text x="84" y="102" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="11" fill="#8B949E">Toplam commit</text>
 <rect x="230" y="58" width="190" height="56" rx="8" fill="#161B22" stroke="#30363D"/>
 <rect x="242" y="70" width="32" height="32" rx="8" fill="#0EA5E9" fill-opacity="0.15"/>
 <path d="M250 81 h5 l2 2 h9 v9 h-16 z" fill="none" stroke="#0EA5E9" stroke-width="2" stroke-linejoin="round"/>
-<text x="286" y="85" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="18" font-weight="700" fill="#C9D1D9">10</text>
+<text x="286" y="85" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="18" font-weight="700" fill="#C9D1D9">12</text>
 <text x="286" y="102" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="11" fill="#8B949E">Katkı verilen proje</text>
 <rect x="28" y="126" width="190" height="56" rx="8" fill="#161B22" stroke="#30363D"/>
 <rect x="40" y="138" width="32" height="32" rx="8" fill="#EB459E" fill-opacity="0.15"/>
@@ -24,23 +24,23 @@
 <line x1="440" y1="30" x2="440" y2="170" stroke="#30363D"/>
 <defs><linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7B5CFA"/><stop offset="1" stop-color="#EB459E"/></linearGradient></defs>
 <text x="470" y="40" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="12" font-weight="600" fill="#8B949E">SON 14 GÜN</text>
-<rect x="470.0" y="109" width="18.9" height="3" rx="1.5" fill="#30363D"/>
-<rect x="494.9" y="106.6" width="18.9" height="5.4" rx="3" fill="url(#bar)"><title>16 Ara: 54 commit</title></rect>
-<rect x="519.7" y="98.4" width="18.9" height="13.6" rx="3" fill="url(#bar)"><title>17 Ara: 136 commit</title></rect>
-<rect x="544.6" y="100.0" width="18.9" height="12.0" rx="3" fill="url(#bar)"><title>18 Ara: 120 commit</title></rect>
-<rect x="569.4" y="101.4" width="18.9" height="10.6" rx="3" fill="url(#bar)"><title>19 Ara: 106 commit</title></rect>
-<rect x="594.3" y="109" width="18.9" height="3" rx="1.5" fill="#30363D"/>
-<rect x="619.1" y="105.0" width="18.9" height="7.0" rx="3" fill="url(#bar)"><title>21 Ara: 70 commit</title></rect>
-<rect x="644.0" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>22 Ara: 17 commit</title></rect>
-<rect x="668.9" y="52.0" width="18.9" height="60.0" rx="3" fill="url(#bar)"><title>23 Ara: 601 commit</title></rect>
-<rect x="693.7" y="71.9" width="18.9" height="40.1" rx="3" fill="url(#bar)"><title>24 Ara: 402 commit</title></rect>
-<rect x="718.6" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>25 Ara: 4 commit</title></rect>
-<rect x="743.4" y="107.0" width="18.9" height="5.0" rx="3" fill="url(#bar)"><title>26 Ara: 50 commit</title></rect>
-<rect x="768.3" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>27 Ara: 19 commit</title></rect>
-<rect x="793.1" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>28 Ara: 12 commit</title></rect>
-<text x="470" y="128" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="10" fill="#8B949E">15 Ara</text>
+<rect x="470.0" y="106.6" width="18.9" height="5.4" rx="3" fill="url(#bar)"><title>16 Ara: 54 commit</title></rect>
+<rect x="494.9" y="98.4" width="18.9" height="13.6" rx="3" fill="url(#bar)"><title>17 Ara: 136 commit</title></rect>
+<rect x="519.7" y="100.0" width="18.9" height="12.0" rx="3" fill="url(#bar)"><title>18 Ara: 120 commit</title></rect>
+<rect x="544.6" y="101.4" width="18.9" height="10.6" rx="3" fill="url(#bar)"><title>19 Ara: 106 commit</title></rect>
+<rect x="569.4" y="109" width="18.9" height="3" rx="1.5" fill="#30363D"/>
+<rect x="594.3" y="105.0" width="18.9" height="7.0" rx="3" fill="url(#bar)"><title>21 Ara: 70 commit</title></rect>
+<rect x="619.1" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>22 Ara: 17 commit</title></rect>
+<rect x="644.0" y="52.0" width="18.9" height="60.0" rx="3" fill="url(#bar)"><title>23 Ara: 601 commit</title></rect>
+<rect x="668.9" y="71.9" width="18.9" height="40.1" rx="3" fill="url(#bar)"><title>24 Ara: 402 commit</title></rect>
+<rect x="693.7" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>25 Ara: 4 commit</title></rect>
+<rect x="718.6" y="107.0" width="18.9" height="5.0" rx="3" fill="url(#bar)"><title>26 Ara: 50 commit</title></rect>
+<rect x="743.4" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>27 Ara: 19 commit</title></rect>
+<rect x="768.3" y="108.0" width="18.9" height="4.0" rx="3" fill="url(#bar)"><title>28 Ara: 19 commit</title></rect>
+<rect x="793.1" y="109" width="18.9" height="3" rx="1.5" fill="#30363D"/>
+<text x="470" y="128" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="10" fill="#8B949E">16 Ara</text>
 <text x="812" y="128" text-anchor="end" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="10" fill="#8B949E">Bugün</text>
-<text x="470" y="160" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="22" font-weight="700" fill="#EB459E">~165<tspan font-size="12" font-weight="600" fill="#8B949E"> saat</tspan></text>
+<text x="470" y="160" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="22" font-weight="700" fill="#EB459E">~169<tspan font-size="12" font-weight="600" fill="#8B949E"> saat</tspan></text>
 <text x="470" y="177" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="11" fill="#8B949E">Kodlama süresi</text>
 <text x="590" y="160" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="22" font-weight="700" fill="#7B5CFA">02:00<tspan font-size="12" font-weight="600" fill="#8B949E"></tspan></text>
 <text x="590" y="177" font-family="'Segoe UI', Ubuntu, 'Helvetica Neue', sans-serif" font-size="11" fill="#8B949E">En aktif gece saati</text>
