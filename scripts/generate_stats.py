@@ -13,6 +13,7 @@ Kullanım:  python scripts/generate_stats.py
 import os
 import sys
 import re
+import base64
 import urllib.request
 import json
 import subprocess
@@ -297,6 +298,8 @@ APPS = [  # herkese açık uygulamalar: dosya, ad, mdi simgesi, renk, açıklama
      ["js", "electron", "webgl", "onnx", "windows"]),
 ]
 AEROKAI_COLOR = "#00D1D1"
+LOBITO_COLOR = "#FF2DAA"
+PUBLIC_NAMES = {"lobito"}  # gizli kod deposuyla aynı adı taşıyan, herkese açık tanıtımı olan projeler
 HEAD_COLORS = [PURPLE, "#22C55E", BLUE, PINK]
 
 
@@ -411,6 +414,37 @@ def aerokai_svg():
     return "\n".join(p)
 
 
+def photo(name):
+    """assets/lobito içindeki küçük görseli SVG'ye gömülecek biçime çevirir."""
+    return "data:image/jpeg;base64," + base64.b64encode((OUT / "lobito" / f"{name}.jpg").read_bytes()).decode()
+
+
+def lobito_svg():
+    """LOBİTO tanıtım kartı: tam genişlik, sağda sitedeki üç oyunun kareleri."""
+    W, H, c = 840, 150, LOBITO_COLOR
+    p = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}" viewBox="0 0 {W} {H}">', frame(W, H),
+         '<defs><linearGradient id="golge" x1="0" y1="0" x2="0" y2="1"><stop offset="0.5" stop-color="#0D1117" stop-opacity="0"/>'
+         '<stop offset="1" stop-color="#0D1117" stop-opacity="0.92"/></linearGradient>'
+         '<clipPath id="lg"><rect x="20" y="20" width="44" height="44" rx="12"/></clipPath></defs>',
+         f'<image x="20" y="20" width="44" height="44" clip-path="url(#lg)" href="{photo("logo")}"/>',
+         text(78, 39, "LOBİTO", 16, 700),
+         text(78, 58, "Ücretsiz web sitesi", 11, 600, c),
+         text(20, 87, "League of Legends ve Valorant'ta takım arkadaşı bul, turnuvaları takip et,", 12.5, 400, MUTED),
+         text(20, 105, "Minecraft sunucusunda arkadaşlarınla aynı dünyada buluş.", 12.5, 400, MUTED),
+         icon(mdi("web", c), 20, 118, 16),
+         text(46, 131, "lobito.com.tr", 11, 400, MUTED)]
+    for i, (name, label) in enumerate([("lol", "LoL"), ("valorant", "Valorant"), ("minecraft", "Minecraft")]):
+        x = 572 + i * 86
+        p.append(f'<clipPath id="k{i}"><rect x="{x}" y="16" width="76" height="95" rx="10"/></clipPath>'
+                 f'<g clip-path="url(#k{i})"><image x="{x}" y="16" width="76" height="95" href="{photo(name)}"/>'
+                 f'<rect x="{x}" y="16" width="76" height="95" fill="url(#golge)"/></g>'
+                 f'<rect x="{x + 0.5}" y="16.5" width="75" height="94" rx="9.5" fill="none" stroke="{BORDER}"/>')
+        p.append(text(x + 38, 103, label, 10.5, 700, TEXT, "middle"))
+    p.append(text(W - 20, 131, "İncele →", 12, 600, c, "end"))
+    p.append("</svg>")
+    return "\n".join(p)
+
+
 MONO = "'JetBrains Mono', 'Fira Code', Consolas, 'Courier New', monospace"
 CHIPS = [  # simge, üst etiket, yazı, vurgu rengi
     (IC + "fluent-emoji-flat/graduation-cap.svg", "ALAN", "Mekatronik", "#A78BFA"),
@@ -485,6 +519,7 @@ def leak_check():
         names.add(full.lower()); names.add(name.lower())
         if owner.lower() != USER.lower():
             names.add(owner.lower())
+    names -= PUBLIC_NAMES
     files = [ROOT / "README.md", *OUT.glob("*.svg")]
     for f in files:
         txt = f.read_text(encoding="utf-8").lower()
@@ -504,6 +539,7 @@ def main():
     for file, *card in APPS:
         (OUT / f"{file}.svg").write_text(app_svg(*card), encoding="utf-8")
     (OUT / "app-aerokai.svg").write_text(aerokai_svg(), encoding="utf-8")
+    (OUT / "app-lobito.svg").write_text(lobito_svg(), encoding="utf-8")
     leak_check()
     print(f"{sum(days.values())} commit, {len(days)} aktif gün, {project_count} proje, "
           f"~{coding_hours(times)} saat, en aktif gece saati {peak_hour(times, NIGHT):02d}:00")

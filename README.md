@@ -16,6 +16,10 @@
 </p>
 
 <p align="center">
+  <a href="https://github.com/tunahanlab/lobito"><img width="100%" src="assets/app-lobito.svg" alt="LOBİTO: League of Legends, Valorant ve Minecraft için oyun arkadaşı bul" /></a>
+</p>
+
+<p align="center">
   <img width="100%" src="assets/stats.svg" alt="GitHub istatistikleri" />
 </p>
 
